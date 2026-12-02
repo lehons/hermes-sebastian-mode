@@ -24,10 +24,6 @@
     "label": "hide tool calls"
   },
   {
-    "id": "quiet-message-time",
-    "label": "quiet message time"
-  },
-  {
     "id": "quiet-preview-browsing",
     "label": "quiet preview browsing"
   },
@@ -58,5 +54,9 @@
   {
     "id": "gateway-order",
     "label": "gateway section order"
+  },
+  {
+    "id": "session-unread-alert",
+    "label": "session unread alert"
   }
 ]

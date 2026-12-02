@@ -131,7 +131,7 @@ kbd, [data-slot='kbd'] { border-radius: 6px !important; }
 ${J(MENU)}, ${J(MENU_ROWS)}, ${J(LABELS)}, ${under(MENU, '*:not(kbd):not(code):not(pre):not(svg):not(svg *)')} {
   text-transform: none !important; letter-spacing: normal !important;
 }
-${J(MENU)}, ${J(MENU_ROWS)}, ${J(LABELS)}, ${under(MENU, '*:not(kbd):not(code):not(pre):not(.font-mono):not([data-slot=kbd])')} {
+${J(MENU)}, ${J(MENU_ROWS)}, ${J(LABELS)}, ${under(MENU, '*:not(kbd):not(code):not(pre):not(.font-mono):not([data-slot=kbd]):not([class*=codicon]):not([class*=icon])')} {
   font-family: var(--dt-font-kbd, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif) !important;
 }
 ${J(LABELS)} {

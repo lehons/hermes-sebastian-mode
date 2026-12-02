@@ -43,7 +43,9 @@ const desktopMods = {
   name: 'Hermes Desktop Mods',
   description: "Look and tidy-up tweaks for Hermes Desktop, all in one (cards, sidebar, bubbles, quiet chrome, ...). Switch single features off in Cmd+K.",
   register(ctx) {
-    const off = new Set(ctx.storage.get('off', []))
+    const DEFAULT_OFF = ['bot-name-pill', 'bot-status-cards', 'chrome-trim', 'edge-peek-delay', 'gateway-order', 'sidebar-tidy', 'tidy-reply-actions']
+    const saved = ctx.storage.get('off', null)
+    const off = new Set(saved === null || saved === undefined ? DEFAULT_OFF : saved)
     const running = new Map() // feature id -> disposers
 
     const start = f => {
@@ -73,24 +75,33 @@ const desktopMods = {
 
     const save = () => ctx.storage.set('off', [...off])
 
-    for (const f of features) {
-      ctx.register({
+    // One palette entry per feature; its label shows the current state and is re-registered on every toggle.
+    const entries = new Map()
+    const registerToggle = f => {
+      try { entries.get(f.id)?.() } catch { /* already gone */ }
+      const on = running.has(f.id)
+      entries.set(f.id, ctx.register({
         id: `toggle.${f.id}`, area: 'palette',
         data: {
           id: `hermes-desktop-mods.toggle.${f.id}`,
-          label: `Mods: switch ${f.label} on/off`,
-          keywords: ['mods', 'ui', 'plugin', 'feature', f.id, f.label],
+          label: `Mods: ${f.label} is ${on ? 'ON (select to turn off)' : 'OFF (select to turn on)'}`,
+          keywords: ['mods', 'switch', 'ui', 'plugin', 'feature', f.id, f.label, on ? 'on' : 'off'],
           run: () => {
             if (running.has(f.id)) { stop(f); off.add(f.id) } else { off.delete(f.id); start(f) }
             save()
             console.info(TAG, `${f.id} ${running.has(f.id) ? 'on' : 'off'}`)
+            setTimeout(() => registerToggle(f), 0)
           }
         }
-      })
+      }))
     }
 
     for (const f of features) if (!off.has(f.id)) start(f)
-    ctx.onDispose(() => { for (const f of [...features].reverse()) stop(f) })
+    for (const f of features) registerToggle(f)
+    ctx.onDispose(() => {
+      for (const d of entries.values()) { try { d() } catch { /* ignore */ } }
+      for (const f of [...features].reverse()) stop(f)
+    })
     console.info(TAG, `started ${running.size}/${features.length} features`, [...running.keys()])
   }
 }

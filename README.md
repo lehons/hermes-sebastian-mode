@@ -20,21 +20,25 @@ Built and tested against Hermes Desktop v0.23.x. Other versions may work, but so
 
 ## What is in it
 
-- **blue-bubbles**: your own messages get an iMessage-style blue, rounded bubble.
+- **blue-bubbles**: your own messages get an iMessage-style blue, rounded bubble, with muted message times. Hermes' own sticky prompt and long-prompt collapse are left alone.
 - **bot-name-pill**: chat panes get a clean header with the bot's name in a pill instead of the tab strip.
 - **bot-status-cards**: each bot in the roster becomes a color-blind-friendly status card with a short summary of what it did and what you need to do.
 - **chrome-trim**: hides some Desktop chrome (like the thin timeline strip on the right edge).
 - **edge-peek-delay**: the sidebar no longer slides out the instant your mouse touches the left edge of a narrow window.
 - **gateway-order**: lift one gateway section above another in the Bots list (configurable, see below).
 - **hide-tool-calls**: folds away tool calls and "thinking" in each turn, so chats read like plain conversation.
-- **quiet-message-time**: removes the restore-checkpoint button on your messages and the dark hover tooltip on times.
 - **quiet-preview-browsing**: turns off the loud "watch" overlay when a bot drives a web page in the preview pane.
+- **session-unread-alert**: a finished, unread session row in the sidebar gets a green fill, a thick left bar, a bold title and a pulsing dot, so it is as obvious as the working state. Pure CSS.
 - **sidebar-tidy**: the sidebar opens on Bots, with a small dropdown header and a search box that stays hidden until you pull down.
 - **speaker-voice-button**: swaps the sound-wave icon for a speaker on read-aloud and voice buttons.
 - **suggested-prompts**: a row of suggestion pills above the composer for chosen bots (configurable, see below).
 - **tidy-reply-actions**: hides the Branch and Copy buttons in the hover row under replies.
 - **ui-standard**: one rounded, sentence-case look for menus, popovers, dialogs and the command palette.
 - **warm-theme**: registers a cream, rust, brown and mustard theme "Warm" in Settings > Appearance. Plain theme registration only, it does not force itself on.
+
+## Fork notes
+
+This fork changes the defaults: bot-name-pill, bot-status-cards, chrome-trim, edge-peek-delay, gateway-order, sidebar-tidy and tidy-reply-actions start Off on a fresh install (once you toggle anything, your saved list takes over). Palette entries read "Mods: <name> is ON/OFF". quiet-message-time is no longer bundled (its muted time color moved into blue-bubbles). ui-standard no longer overrides the icon font in menus.
 
 ## Install
 

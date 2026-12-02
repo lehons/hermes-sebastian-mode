@@ -9,25 +9,8 @@ const ID = 'blue-bubbles'
 const STYLE_ID = 'hermes-blue-bubbles-style'
 
 const CSS = `
-/* Normal messaging feel: your bubble scrolls with the conversation instead
-   of parking at the top of the viewport (Hermes' default "sticky prompt"). */
-[data-slot="aui_user-message-root"] {
-  position: static !important;
-}
-/* The sticky prompt clips the content scrolling behind it; without a sticky
-   bubble that clip would shave the top of the thread, so release it. */
-[data-sticky-prompt-clip] {
-  clip-path: none !important;
-}
-/* Sticky bubbles clamp long prompts to ~2 lines with a fade; in-flow bubbles
-   should show the whole message. */
-.sticky-human-clamp {
-  max-height: none !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-  cursor: default !important;
-}
-
+/* Hermes' own sticky prompt, long-prompt clamp and clip are left untouched:
+   your bubble sticks at the top and long prompts collapse as in stock Desktop. */
 /* ChatGPT-style: your bubble hugs its text and sits on the right, capped at
    ~70% of the column; bot replies keep the full width. */
 [data-slot="aui_user-message-root"] .composer-human-message {
@@ -63,6 +46,10 @@ const CSS = `
   background: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
 }
+/* Muted message times (moved here from quiet-message-time): soft white on your
+   blue bubble, muted foreground on assistant replies. Color only. */
+[data-slot="aui_user-message-root"] time { color: rgba(255, 255, 255, 0.7) !important; }
+[data-slot="aui_msg-actions"] time { color: var(--muted-foreground, rgba(128,128,128,.8)) !important; }
 `
 
 function inject() {
